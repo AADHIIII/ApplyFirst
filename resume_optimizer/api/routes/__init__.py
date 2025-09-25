@@ -1,0 +1,1 @@
+"""API routes for the Resume Optimizer platform."""

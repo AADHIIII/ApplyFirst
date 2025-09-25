@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Optimizer - AI-Powered Resume Builder</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1><i class="fas fa-file-alt"></i> Resume Optimizer</h1>
+                <p>AI-powered resume optimization for job seekers</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Progress Indicator -->
+                <div class="progress-bar">
+                    <div class="step active" data-step="1">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Job Description</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Optimization</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <i class="fas fa-download"></i>
+                        <span>Export</span>
+                    </div>
+                </div>
+
+                <!-- Content Sections -->
+                <div class="content-wrapper">
+                    <!-- Left Panel: Forms -->
+                    <div class="left-panel">
+                        <!-- Step 1: Profile Form -->
+                        <section id="profile-section" class="form-section active">
+                            <h2><i class="fas fa-user-edit"></i> Personal Information</h2>
+                            <form id="profile-form">
+                                <!-- Personal Details -->
+                                <div class="form-group">
+                                    <label for="name">Full Name *</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email *</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone *</label>
+                                        <input type="tel" id="phone" name="phone" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="location">Location *</label>
+                                    <input type="text" id="location" name="location" required>
+                                </div>
+
+                                <!-- Professional Summary -->
+                                <div class="form-group">
+                                    <label for="summary">Professional Summary</label>
+                                    <textarea id="summary" name="summary" rows="3" placeholder="Brief overview of your professional background..."></textarea>
+                                </div>
+
+                                <!-- URLs -->
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="linkedin_url">LinkedIn URL</label>
+                                        <input type="url" id="linkedin_url" name="linkedin_url" placeholder="https://linkedin.com/in/yourprofile">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="github_url">GitHub URL</label>
+                                        <input type="url" id="github_url" name="github_url" placeholder="https://github.com/yourusername">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="portfolio_url">Portfolio URL</label>
+                                    <input type="url" id="portfolio_url" name="portfolio_url" placeholder="https://yourportfolio.com">
+                                </div>
+
+                                <!-- Dynamic Sections -->
+                                <div class="dynamic-sections">
+                                    <!-- Education Section -->
+                                    <div class="section-container">
+                                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                                        <div id="education-list" class="dynamic-list"></div>
+                                        <button type="button" class="add-btn" onclick="addEducation()">
+                                            <i class="fas fa-plus"></i> Add Education
+                                        </button>
+                                    </div>
+
+                                    <!-- Experience Section -->
+                                    <div class="section-container">
+                                        <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                                        <div id="experience-list" class="dynamic-list"></div>
+                                        <button type="button" class="add-btn" onclick="addExperience()">
+                                            <i class="fas fa-plus"></i> Add Experience
+                                        </button>
+                                    </div>
+
+                                    <!-- Projects Section -->
+                                    <div class="section-container">
+                                        <h3><i class="fas fa-project-diagram"></i> Projects</h3>
+                                        <div id="projects-list" class="dynamic-list"></div>
+                                        <button type="button" class="add-btn" onclick="addProject()">
+                                            <i class="fas fa-plus"></i> Add Project
+                                        </button>
+                                    </div>
+
+                                    <!-- Skills Section -->
+                                    <div class="section-container">
+                                        <h3><i class="fas fa-cogs"></i> Skills</h3>
+                                        <div id="skills-list" class="dynamic-list"></div>
+                                        <button type="button" class="add-btn" onclick="addSkill()">
+                                            <i class="fas fa-plus"></i> Add Skill
+                                        </button>
+                                    </div>
+
+                                    <!-- Awards Section -->
+                                    <div class="section-container">
+                                        <h3><i class="fas fa-trophy"></i> Awards & Recognition</h3>
+                                        <div id="awards-list" class="dynamic-list"></div>
+                                        <button type="button" class="add-btn" onclick="addAward()">
+                                            <i class="fas fa-plus"></i> Add Award
+                                        </button>
+                                    </div>
+
+                                    <!-- Hobbies Section -->
+                                    <div class="section-container">
+                                        <h3><i class="fas fa-heart"></i> Hobbies & Interests</h3>
+                                        <div class="form-group">
+                                            <textarea id="hobbies" name="hobbies" rows="2" placeholder="Photography, Hiking, Reading, etc. (comma-separated)"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                        Next: Job Description <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+
+                        <!-- Step 2: Job Description -->
+                        <section id="job-description-section" class="form-section">
+                            <h2><i class="fas fa-briefcase"></i> Job Description</h2>
+                            
+                            <div class="input-method-selector">
+                                <button type="button" class="method-btn active" onclick="selectInputMethod('text')">
+                                    <i class="fas fa-keyboard"></i> Paste Text
+                                </button>
+                                <button type="button" class="method-btn" onclick="selectInputMethod('url')">
+                                    <i class="fas fa-link"></i> From URL
+                                </button>
+                            </div>
+
+                            <!-- Text Input Method -->
+                            <div id="text-input-method" class="input-method active">
+                                <div class="form-group">
+                                    <label for="job-title">Job Title</label>
+                                    <input type="text" id="job-title" name="job-title" placeholder="e.g., Senior Software Engineer">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="company-name">Company Name</label>
+                                    <input type="text" id="company-name" name="company-name" placeholder="e.g., Tech Corp">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="job-description-text">Job Description *</label>
+                                    <textarea id="job-description-text" name="job-description-text" rows="10" 
+                                              placeholder="Paste the complete job description here..." required></textarea>
+                                    <div class="char-count">
+                                        <span id="char-count">0</span> characters
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- URL Input Method -->
+                            <div id="url-input-method" class="input-method">
+                                <div class="form-group">
+                                    <label for="job-url">Job Posting URL *</label>
+                                    <input type="url" id="job-url" name="job-url" 
+                                           placeholder="https://company.com/careers/job-posting">
+                                </div>
+                                
+                                <button type="button" class="btn btn-secondary" onclick="previewUrlExtraction()">
+                                    <i class="fas fa-eye"></i> Preview Extraction
+                                </button>
+                                
+                                <div id="url-preview" class="url-preview" style="display: none;">
+                                    <h4>Extracted Content Preview:</h4>
+                                    <div id="extracted-preview"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="previousStep()">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="processJobDescription()">
+                                    Analyze Job Description <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- Step 3: Optimization Results -->
+                        <section id="optimization-section" class="form-section">
+                            <h2><i class="fas fa-chart-line"></i> Optimization Results</h2>
+                            
+                            <div id="optimization-loading" class="loading-state">
+                                <div class="spinner"></div>
+                                <p>Analyzing your profile against the job requirements...</p>
+                            </div>
+
+                            <div id="optimization-results" style="display: none;">
+                                <!-- Match Score -->
+                                <div class="match-score-card">
+                                    <h3>Match Score</h3>
+                                    <div class="score-display">
+                                        <div class="score-circle">
+                                            <span id="overall-score">0%</span>
+                                        </div>
+                                        <div class="score-breakdown">
+                                            <div class="score-item">
+                                                <span class="label">Skills:</span>
+                                                <span id="skills-score">0%</span>
+                                            </div>
+                                            <div class="score-item">
+                                                <span class="label">Experience:</span>
+                                                <span id="experience-score">0%</span>
+                                            </div>
+                                            <div class="score-item">
+                                                <span class="label">Education:</span>
+                                                <span id="education-score">0%</span>
+                                            </div>
+                                            <div class="score-item">
+                                                <span class="label">Projects:</span>
+                                                <span id="projects-score">0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Recommendations -->
+                                <div class="recommendations-card">
+                                    <h3>Top Recommendations</h3>
+                                    <div id="recommendations-list"></div>
+                                </div>
+
+                                <!-- Apply Optimizations -->
+                                <div class="optimization-actions">
+                                    <button type="button" class="btn btn-primary" onclick="applyOptimizations()">
+                                        <i class="fas fa-magic"></i> Apply Optimizations
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="previousStep()">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()" disabled id="optimization-next">
+                                    Next: Export <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- Step 4: Export -->
+                        <section id="export-section" class="form-section">
+                            <h2><i class="fas fa-download"></i> Export & Share</h2>
+                            
+                            <!-- Template Selection -->
+                            <div class="template-selection">
+                                <h3>Choose Template</h3>
+                                <div class="template-grid" id="template-grid">
+                                    <!-- Templates will be loaded dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Export Options -->
+                            <div class="export-options">
+                                <h3>Export Options</h3>
+                                
+                                <div class="export-buttons">
+                                    <button type="button" class="btn btn-primary" onclick="downloadPDF()">
+                                        <i class="fas fa-file-pdf"></i> Download PDF
+                                    </button>
+                                    
+                                    <button type="button" class="btn btn-secondary" onclick="downloadJSON()">
+                                        <i class="fas fa-file-code"></i> Download JSON
+                                    </button>
+                                </div>
+
+                                <!-- Sharing Options -->
+                                <div class="sharing-section">
+                                    <h4>Share Resume</h4>
+                                    
+                                    <div class="share-options">
+                                        <button type="button" class="btn btn-outline" onclick="generateShareLink()">
+                                            <i class="fas fa-link"></i> Generate Share Link
+                                        </button>
+                                        
+                                        <button type="button" class="btn btn-outline" onclick="showEmailForm()">
+                                            <i class="fas fa-envelope"></i> Email Resume
+                                        </button>
+                                    </div>
+
+                                    <!-- Email Form -->
+                                    <div id="email-form" class="email-form" style="display: none;">
+                                        <div class="form-group">
+                                            <label for="recipient-email">Recipient Email</label>
+                                            <input type="email" id="recipient-email" name="recipient-email" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="email-message">Message (Optional)</label>
+                                            <textarea id="email-message" name="email-message" rows="3" 
+                                                      placeholder="Add a personal message..."></textarea>
+                                        </div>
+                                        <button type="button" class="btn btn-primary" onclick="sendEmail()">
+                                            <i class="fas fa-paper-plane"></i> Send Email
+                                        </button>
+                                    </div>
+
+                                    <!-- Share Link Display -->
+                                    <div id="share-link-display" class="share-link-display" style="display: none;">
+                                        <div class="form-group">
+                                            <label>Shareable Link</label>
+                                            <div class="link-container">
+                                                <input type="text" id="share-link" readonly>
+                                                <button type="button" class="btn btn-small" onclick="copyShareLink()">
+                                                    <i class="fas fa-copy"></i> Copy
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="previousStep()">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn btn-success" onclick="startOver()">
+                                    <i class="fas fa-redo"></i> Start Over
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Right Panel: Live Preview -->
+                    <div class="right-panel">
+                        <div class="preview-container">
+                            <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                            <div class="preview-controls">
+                                <select id="preview-template" onchange="updatePreviewTemplate()">
+                                    <option value="professional">Professional</option>
+                                    <option value="modern">Modern</option>
+                                    <option value="minimal">Minimal</option>
+                                </select>
+                            </div>
+                            <div id="resume-preview" class="resume-preview">
+                                <div class="preview-placeholder">
+                                    <i class="fas fa-file-alt"></i>
+                                    <p>Your resume preview will appear here as you fill out the form</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p id="loading-message">Processing...</p>
+            </div>
+        </div>
+
+        <!-- Notification System -->
+        <div id="notifications" class="notifications"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

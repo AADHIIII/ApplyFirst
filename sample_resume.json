@@ -1,0 +1,92 @@
+{
+  "personal_info": {
+    "name": "Alice Johnson",
+    "email": "alice.johnson@example.com",
+    "phone": "555-123-4567",
+    "location": "San Francisco, CA",
+    "linkedin_url": "https://linkedin.com/in/alicejohnson",
+    "github_url": "https://github.com/alicejohnson",
+    "portfolio_url": null
+  },
+  "summary": "Passionate software engineer with 3+ years of experience, now based in San Francisco",
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science",
+      "institution": "University of Washington",
+      "graduation_year": 2021,
+      "gpa": 3.7,
+      "relevant_coursework": [
+        "Data Structures",
+        "Web Development",
+        "Database Systems"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Full Stack Developer",
+      "company": "TechStart Inc",
+      "start_date": "2021-07-01",
+      "end_date": "2024-01-15",
+      "description": "Developed and maintained web applications using modern technologies",
+      "achievements": [
+        "Built responsive web applications serving 10,000+ users",
+        "Reduced page load times by 35% through optimization",
+        "Mentored 2 junior developers"
+      ],
+      "technologies": [
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "AWS"
+      ]
+    },
+    {
+      "title": "Software Engineering Intern",
+      "company": "BigTech Corp",
+      "start_date": "2020-06-01",
+      "end_date": "2020-08-31",
+      "description": "Contributed to internal tools and automation systems",
+      "achievements": [
+        "Automated testing processes, reducing manual work by 50%"
+      ],
+      "technologies": [
+        "Python",
+        "Docker",
+        "Jenkins"
+      ]
+    }
+  ],
+  "projects": [],
+  "skills": {
+    "technical": [
+      "JavaScript",
+      "React",
+      "Python",
+      "Node.js"
+    ],
+    "soft": [
+      "Team Leadership",
+      "Problem Solving"
+    ],
+    "languages": [
+      "French"
+    ],
+    "certifications": [
+      "AWS Certified Developer"
+    ]
+  },
+  "hobbies": [
+    "Rock climbing",
+    "Photography",
+    "Contributing to open source"
+  ],
+  "awards": [
+    {
+      "name": "Outstanding Performance Award",
+      "issuer": "TechStart Inc",
+      "date_received": "2023-12-01",
+      "description": "Recognized for exceptional contribution to product development"
+    }
+  ]
+}

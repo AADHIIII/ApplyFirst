@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.name }} - Resume</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .contact-info {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: #7f8c8d;
+        }
+        
+        .contact-info a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            font-size: 1.4em;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .experience-item, .project-item, .education-item {
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+        
+        .experience-item h3, .project-item h3, .education-item h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+        
+        .company, .institution {
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        .dates {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .description {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        
+        .achievements {
+            margin-left: 20px;
+        }
+        
+        .achievements li {
+            margin-bottom: 5px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-category {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .skill-category h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .skill-list {
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .technologies {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .award-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .award-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .award-issuer {
+            color: #7f8c8d;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                font-size: 12px;
+            }
+            
+            .header {
+                border-bottom: 2px solid #2c3e50;
+            }
+            
+            .section {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume professional">
+        <header class="header">
+            <h1>{{ profile.name }}</h1>
+            <div class="contact-info">
+                <p>
+                    {{ profile.email }} | {{ profile.phone }} | {{ profile.location }}
+                    {% if profile.linkedin_url %}
+                        | <a href="{{ profile.linkedin_url }}">LinkedIn</a>
+                    {% endif %}
+                    {% if profile.github_url %}
+                        | <a href="{{ profile.github_url }}">GitHub</a>
+                    {% endif %}
+                    {% if profile.portfolio_url %}
+                        | <a href="{{ profile.portfolio_url }}">Portfolio</a>
+                    {% endif %}
+                </p>
+            </div>
+        </header>
+        
+        {% if profile.summary %}
+        <section class="section summary">
+            <h2>Professional Summary</h2>
+            <p class="description">{{ profile.summary }}</p>
+        </section>
+        {% endif %}
+        
+        {% if profile.experience %}
+        <section class="section experience">
+            <h2>Professional Experience</h2>
+            {% for exp in profile.experience %}
+            <div class="experience-item">
+                <h3>{{ exp.title }} - <span class="company">{{ exp.company }}</span></h3>
+                <p class="dates">
+                    {{ exp.start_date.strftime('%B %Y') }} - 
+                    {% if exp.end_date %}{{ exp.end_date.strftime('%B %Y') }}{% else %}Present{% endif %}
+                </p>
+                <p class="description">{{ exp.description }}</p>
+                {% if exp.achievements %}
+                <ul class="achievements">
+                    {% for achievement in exp.achievements %}
+                    <li>{{ achievement }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                {% if exp.technologies %}
+                <p class="technologies"><strong>Technologies:</strong> {{ exp.technologies | join(', ') }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+        
+        {% if profile.skills %}
+        <section class="section skills">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                {% set skills_by_category = profile.skills | groupby('category') %}
+                {% for category, skills in skills_by_category %}
+                <div class="skill-category">
+                    <h4>{{ category | title }}</h4>
+                    <div class="skill-list">
+                        {% for skill in skills %}
+                            {{ skill.name }}{% if skill.proficiency %} ({{ skill.proficiency | title }}){% endif %}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+        
+        {% if profile.projects %}
+        <section class="section projects">
+            <h2>Projects</h2>
+            {% for project in profile.projects %}
+            <div class="project-item">
+                <h3>{{ project.name }}{% if project.url %} - <a href="{{ project.url }}">{{ project.url }}</a>{% endif %}</h3>
+                {% if project.start_date %}
+                <p class="dates">
+                    {{ project.start_date.strftime('%B %Y') }}{% if project.end_date %} - {{ project.end_date.strftime('%B %Y') }}{% endif %}
+                </p>
+                {% endif %}
+                <p class="description">{{ project.description }}</p>
+                {% if project.achievements %}
+                <ul class="achievements">
+                    {% for achievement in project.achievements %}
+                    <li>{{ achievement }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                {% if project.technologies %}
+                <p class="technologies"><strong>Technologies:</strong> {{ project.technologies | join(', ') }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+        
+        {% if profile.education %}
+        <section class="section education">
+            <h2>Education</h2>
+            {% for edu in profile.education %}
+            <div class="education-item">
+                <h3>{{ edu.degree }} - <span class="institution">{{ edu.institution }}</span></h3>
+                <p class="dates">{{ edu.graduation_year }}</p>
+                {% if edu.gpa %}<p><strong>GPA:</strong> {{ edu.gpa }}</p>{% endif %}
+                {% if edu.relevant_coursework %}
+                <p><strong>Relevant Coursework:</strong> {{ edu.relevant_coursework | join(', ') }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+        
+        {% if profile.awards %}
+        <section class="section awards">
+            <h2>Awards & Recognition</h2>
+            {% for award in profile.awards %}
+            <div class="award-item">
+                <span class="award-name">{{ award.name }}</span> - 
+                <span class="award-issuer">{{ award.issuer }}</span> 
+                <span class="dates">({{ award.date_received.strftime('%Y') }})</span>
+                {% if award.description %}
+                <p class="description">{{ award.description }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+        
+        {% if profile.hobbies %}
+        <section class="section hobbies">
+            <h2>Interests & Hobbies</h2>
+            <p>{{ profile.hobbies | join(', ') }}</p>
+        </section>
+        {% endif %}
+    </div>
+</body>
+</html>
